@@ -33,6 +33,7 @@ The brief asks for a signed Payload hook. Payload and the site are the same Next
 
 **D-09. Scheduled publishing: Payload `schedulePublish`, jobs queue, Vercel Cron every 5 minutes.**
 Verified in Payload docs: `versions.drafts.schedulePublish: true` creates jobs, and those jobs never run unless something runs the queue. `autoRun` is documented as unsuitable for serverless. Vercel Cron calls `/api/payload-jobs/run` with a `CRON_SECRET` bearer token checked in `jobs.access.run`, which is the documented pattern. Verified in Vercel docs: Hobby crons run at most once a day (give or take 59 minutes), and Pro allows once a minute. Five-minute scheduling therefore needs Vercel Pro. Fallback on Hobby: an external cron service (for example cron-job.org) calling the same endpoint with the same secret.
+Resolved 2026-11-11: Hobby during the build. `vercel.json` carries a once-daily cron so the config stays Hobby-valid, and scheduling is tested by calling the runner endpoint directly. Moving to Pro (5-minute cron, commercial use) is a launch prerequisite tracked in RUNBOOK.md.
 
 ## Content model
 
@@ -54,6 +55,7 @@ Verified in Payload docs: the table feature is `EXPERIMENTAL_TableFeature` and "
 
 **D-14. Authentication: Payload local auth, hardened, plus TOTP 2FA via `payload-totp` after a code review.**
 Verified in Payload docs: built-in options include HTTP-only cookies, `maxLoginAttempts`, `lockTime`, `tokenExpiration` and `verify`. There is no built-in 2FA. `payload-totp` (3.0.7, published 2026-10-30) is the active community plugin. It sits on the login path, so before adopting it in Phase 2 I will read its source, pin the exact version, and test enrollment, login, lockout and recovery codes. If it fails review, the fallback is the hardened local auth alone, with 2FA left as a documented gap. Proposed policy: mandatory for admin and developer, optional for editor and contributor.
+Resolved 2026-11-11: v1 ships without 2FA during the build. 2FA is added in Phase 5 (hardening), before handover, following the review steps above. Until then: lockout, 12-character minimum passwords and 8-hour sessions.
 
 ## Features
 
@@ -86,7 +88,7 @@ Tailwind 4 (4.3.5 current) configures the theme in CSS with `@theme` rather than
 
 **D-24. ESLint 9 (flat config) and Prettier.** These match Payload's template. Verify in Phase 1 whether Next 16 still ships a `next lint` command or expects ESLint to be invoked directly.
 
-**D-25. Testing: Vitest (unit and integration) and Playwright (end-to-end).** Integration tests run the Payload Local API against a real Postgres: a service container in GitHub Actions, and Docker or a separate Supabase dev project locally (OPEN_QUESTIONS A-6). Access control is never tested against mocks.
+**D-25. Testing: Vitest (unit and integration) and Playwright (end-to-end).** Integration tests run the Payload Local API against a real Postgres: a service container in GitHub Actions, and a second free Supabase project (dev and test) locally, since Docker is not installed (resolved 2026-11-11). Production is never used for tests. Access control is never tested against mocks.
 
 **D-26. Em dash enforcement without extra packages.** `scripts/check-em-dash.mjs` scans tracked files (excluding the lockfile) for U+2014 and fails with file and line numbers. It runs in CI and in a `pre-commit` hook. A `commit-msg` hook rejects em dashes in commit messages. Hooks live in `.githooks/`, enabled with `git config core.hooksPath .githooks`, so no husky dependency is needed.
 

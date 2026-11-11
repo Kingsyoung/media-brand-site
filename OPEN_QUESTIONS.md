@@ -27,6 +27,12 @@ Phase 0 output: where the brief is wrong or risky, what I assumed, and what I ne
 
 ## 2. Decisions I need from you
 
+Resolved 2026-11-11:
+- A-1: Vercel Hobby during the build, Pro before launch.
+- A-6: a second free Supabase project as the dev and test database.
+- A-7: create a private GitHub repo (pending: needs your GitHub login, see the Phase 0 follow-up).
+- A-8: no 2FA during the build. Added in Phase 5, before handover.
+
 **A-1. Vercel plan. Blocks Phase 2 (scheduling) and launch.**
 Recommendation: Vercel Pro in the client's own account (about USD 20 per month per member). It allows commercial use and per-minute crons. Alternative: stay on Hobby during the build and move to Pro before launch, using an external cron for scheduling in the meantime.
 
