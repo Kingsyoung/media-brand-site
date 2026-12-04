@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Standing rules for every session in this repo. Read this file first, then BUILD_BRIEF.md.
+Standing rules for every session in this repo. Read this file first, then BUILD_BRIEF.md, then REQUIREMENTS.md (the owner's blog creation workflow, which is also binding).
 
 ## Hard rules
 - Never use the em dash character anywhere: code, comments, UI copy, seed content, docs, commit messages. CI fails the build if one is found.

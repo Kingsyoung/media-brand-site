@@ -169,3 +169,6 @@ Seed one demo post. Write HOW_TO_PUBLISH.md (one page, plain language, screensho
 Start each report with a two-sentence summary. List real command output for verification. End each report with one "Critical Friction Point": the single biggest risk you see for the next phase.
 
 Begin with Phase 0 now.
+
+## ADDENDUM (2026-12-04): blog creation workflow
+The owner added a 7-step blog creation workflow that must also be followed. REQUIREMENTS.md maps every requirement and step to a phase. In summary: tag archives, a contact page, LCP under 2.0s, 3 to 5 pillars, 3 to 5 real posts before launch, a link integrity check, wireframes (WIREFRAMES.md), and a new Phase 7: Launch (domain, DNS, HTTPS, Google Search Console). Where the workflow and this brief differ, the stricter requirement applies.

@@ -94,6 +94,22 @@ Tailwind 4 (4.3.5 current) configures the theme in CSS with `@theme` rather than
 
 **D-27. Zod 4** (4.6.7 current) for env, input and CMS boundary validation.
 
+## Additions from the blog creation workflow (2026-12-04, see REQUIREMENTS.md)
+
+**D-28. Public tag archives at `/tag/[slug]`.** The workflow requires tag filtering, and the brief had no public tag pages. Tags already exist as a collection (D-13), so this adds one route and a chip list on posts. Tag pages with fewer than 3 posts get `noindex` so thin archives do not dilute search quality.
+
+**D-29. Comments deferred from v1.** The workflow lists moderated comments as optional. On a health site, comments need daily moderation for medical misinformation and spam, which a small team rarely sustains, and an unmoderated thread under a health article damages trust. Reader responses go through the contact form (D-30) and are surfaced as corrections when warranted. Revisit after launch if the client commits to a moderator. A `comments` collection with pre-moderation (hidden until approved) would slot in without template changes.
+
+**D-30. Contact page with a form.** The workflow lists Contact as an essential page. `/contact` has a form (name, email, topic: general, correction, tip, press; message). Each submission is stored in a `contactMessages` collection (admin and editor read only, deleted after 12 months) and forwarded by Resend to the client's inbox with `Reply-To` set to the sender. It gets the same protection as subscribe: Zod, honeypot, minimum fill time, Postgres rate limit. Storing a copy means a message is never lost if the email bounces.
+
+**D-31. LCP target tightened to 2.0 seconds.** The workflow says "under 2 seconds" and the brief says LCP under 2.5s. The stricter target wins: LCP under 2.0s on throttled 4G for home and post pages, enforced as a Lighthouse CI assertion in Phase 5. The plan already supports it: static HTML from the CDN, at most five font files, and no blocking scripts.
+
+**D-32. Pillars: 3 to 5.** The workflow says 3 to 5 primary categories, and the brief says 3 to 4. Validation allows up to 5. The layouts in WIREFRAMES.md work with 3, 4 or 5 pillars.
+
+**D-33. 3 to 5 real foundational posts are a launch gate.** The workflow requires them before launch. The brief's single demo post remains for handover training. Real posts are written or approved by the client (health content needs a named, qualified author or reviewer). The Phase 7 launch checklist blocks on them.
+
+**D-34. Link integrity check.** Added to CI from Phase 3: a crawl of the built site that fails on any broken internal link or missing anchor. External reference links are checked weekly by a scheduled job that lists dead links in the admin dashboard instead of failing builds, since third-party sites go down for reasons we do not control. Implementation is chosen in Phase 3, a small script before any new dependency.
+
 ## Dependency ledger
 
 Each package that will be added, with its one-line justification. Versions are pinned at install time in Phase 1.
