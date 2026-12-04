@@ -39,6 +39,13 @@ Changed by the blog creation workflow (2026-12-04):
 - B-7 (new): who writes the 3 to 5 foundational posts required before launch (D-33)? Recommendation: the client's own authors, with me loading them into the CMS and checking formatting. If you want drafts from me, a qualified person must review every health claim before publishing.
 - B-8 (new): which inbox receives contact form messages (`CONTACT_INBOX`)?
 
+Answered 2026-12-05:
+- A-5: domain given as "onehealh.blog". Spelling to be confirmed before it goes into CONFIG, env or DNS. Brand name not yet given.
+- A-7: GitHub repo is `Kingsyoung/media-brand-site` (private), set as `origin`.
+- A-6: one Supabase project shared (ref `nyzqwkadxzvjbyrzxvwn`). Whether it is production or dev, and the second project, are still to be confirmed.
+- B-7: Claude drafts the 3 to 5 foundational posts. Every health claim is cited to a primary source (WHO, NCDC, NDHS, peer-reviewed papers), and each post is marked "needs expert review" in the CMS until a qualified reviewer signs off. Nothing is published unreviewed (D-33).
+- B-8: contact inbox provided. It lives only in `.env.local` and Vercel env as `CONTACT_INBOX`, never in the repo.
+
 **A-1. Vercel plan. Blocks Phase 2 (scheduling) and launch.**
 Recommendation: Vercel Pro in the client's own account (about USD 20 per month per member). It allows commercial use and per-minute crons. Alternative: stay on Hobby during the build and move to Pro before launch, using an external cron for scheduling in the meantime.
 
